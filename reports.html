@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LogiFlow — Reports</title>
+  <link rel="stylesheet" href="css/main.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <div class="main-content">
+    <header class="top-header">
+      <button class="hamburger" id="hamburger">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <div class="page-title">Reports & Analytics</div>
+      <div class="header-actions">
+        <button class="header-btn" id="bell-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        </button>
+        <button class="btn btn-ghost btn-sm" onclick="LF.exportStockReport()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          Export
+        </button>
+      </div>
+    </header>
+
+    <main class="page-content">
+      <!-- Summary Stats -->
+      <div class="stat-cards mb-4">
+        <div class="stat-card blue animate-in">
+          <div class="stat-icon blue">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+          </div>
+          <div class="stat-label">Products</div>
+          <div class="stat-value" id="rep-total-products">—</div>
+        </div>
+        <div class="stat-card green animate-in">
+          <div class="stat-icon green">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </div>
+          <div class="stat-label">Total Value</div>
+          <div class="stat-value" id="rep-total-value" style="font-size:18px">—</div>
+        </div>
+        <div class="stat-card red animate-in">
+          <div class="stat-icon red">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg>
+          </div>
+          <div class="stat-label">Low Stock</div>
+          <div class="stat-value" id="rep-low-stock">—</div>
+        </div>
+        <div class="stat-card orange animate-in">
+          <div class="stat-icon orange">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/></svg>
+          </div>
+          <div class="stat-label">Movements</div>
+          <div class="stat-value" id="rep-total-mvs">—</div>
+        </div>
+      </div>
+
+      <!-- Charts -->
+      <div class="grid grid-cols-1 lg-grid-half mb-4">
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">30-Day Stock Movement</span>
+          </div>
+          <div class="card-body" style="padding:16px">
+            <div class="chart-wrap" style="height:220px"><canvas id="rep-trend-chart"></canvas></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Stock by Category</span>
+          </div>
+          <div class="card-body" style="padding:16px">
+            <div class="chart-wrap" style="height:220px"><canvas id="rep-cat-chart"></canvas></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Top Products by Value -->
+      <div class="card mb-4">
+        <div class="card-header">
+          <span class="card-title">Top Products by Value</span>
+          <button class="btn btn-ghost btn-sm" onclick="LF.exportStockReport()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            CSV
+          </button>
+        </div>
+        <div class="table-wrapper">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Product</th>
+                <th>SKU</th>
+                <th>Qty</th>
+                <th>Unit Price</th>
+                <th>Total Value</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="top-products-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Most Used -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Most Used Products</span>
+          <span style="font-size:12px;color:var(--text-muted)">By quantity issued</span>
+        </div>
+        <div class="table-wrapper">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Product</th>
+                <th>SKU</th>
+                <th>Units Issued</th>
+                <th>Est. Value Used</th>
+              </tr>
+            </thead>
+            <tbody id="most-used-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <nav class="bottom-nav" id="bottom-nav"></nav>
+</div>
+
+<script src="js/app.js"></script>
+<script>
+  LF.initReports();
+
+  // Responsive charts
+  function updateChartLayout() {
+    const row = document.querySelector('[style*="grid-template-columns"]');
+    if (row) row.style.gridTemplateColumns = window.innerWidth >= 1024 ? '1fr 1fr' : '1fr';
+  }
+  updateChartLayout();
+  window.addEventListener('resize', updateChartLayout);
+</script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LogiFlow — Dashboard</title>
+  <link rel="stylesheet" href="css/main.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<div class="app-shell">
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <!-- MAIN -->
+  <div class="main-content">
+    <!-- TOP HEADER -->
+    <header class="top-header">
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <div class="page-title">Dashboard</div>
+      <div class="header-actions">
+        <button class="header-btn" id="bell-btn" title="Alerts">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- DASHBOARD CONTENT -->
+    <main class="page-content">
+      <!-- Greeting -->
+      <div style="margin-bottom:20px">
+        <h2 id="greeting" style="font-size:20px;font-weight:700;color:var(--text-primary)"></h2>
+        <p style="color:var(--text-muted);font-size:13px;margin-top:4px">Here's what's happening in your warehouse today.</p>
+      </div>
+
+      <!-- STAT CARDS -->
+      <div class="stat-cards mb-4">
+        <div class="stat-card blue animate-in">
+          <div class="stat-icon blue">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+          </div>
+          <div class="stat-label">Total Products</div>
+          <div class="stat-value" id="stat-total-products">—</div>
+          <div class="stat-change up">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" style="width:10px;height:10px"><polyline points="18 15 12 9 6 15"/></svg>
+            Active catalog
+          </div>
+        </div>
+        <div class="stat-card red animate-in">
+          <div class="stat-icon red">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          </div>
+          <div class="stat-label">Low Stock Items</div>
+          <div class="stat-value" id="stat-low-stock">—</div>
+          <div class="stat-change down">Below 35% threshold</div>
+        </div>
+        <div class="stat-card green animate-in">
+          <div class="stat-icon green">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+          </div>
+          <div class="stat-label">Received Today</div>
+          <div class="stat-value" id="stat-in-today">—</div>
+          <div class="stat-change up">Units in</div>
+        </div>
+        <div class="stat-card orange animate-in">
+          <div class="stat-icon orange">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+          </div>
+          <div class="stat-label">Issued Today</div>
+          <div class="stat-value" id="stat-out-today">—</div>
+          <div class="stat-change">Units out</div>
+        </div>
+      </div>
+
+      <!-- TOTAL VALUE BANNER -->
+      <div class="card mb-4" style="background:linear-gradient(135deg,var(--bg-elevated),var(--bg-card));border-color:var(--border-light)">
+        <div class="card-body" style="display:flex;align-items:center;gap:16px;padding:16px 20px">
+          <div style="flex:1">
+            <div style="font-size:12px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.8px;font-weight:600">Total Inventory Value</div>
+            <div style="font-family:'Fira Code',monospace;font-size:24px;font-weight:700;color:var(--accent-light);margin-top:4px" id="stat-total-value">—</div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <a href="inventory.html" class="btn btn-primary btn-sm">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+              Inventory
+            </a>
+            <a href="reports.html" class="btn btn-ghost btn-sm">Reports</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- CHARTS ROW -->
+      <div class="grid grid-cols-1 lg-grid-charts mb-4" id="charts-row">
+        <div class="card">
+          <div class="card-header">
+            <span style="color:var(--accent-light)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></span>
+            <span class="card-title">Stock Movement — 14 Days</span>
+          </div>
+          <div class="card-body" style="padding:16px">
+            <div class="chart-wrap" style="height:200px"><canvas id="trend-chart"></canvas></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <span style="color:var(--orange)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/><line x1="2" y1="20" x2="22" y2="20"/></svg></span>
+            <span class="card-title">Stock by Category</span>
+          </div>
+          <div class="card-body" style="padding:16px">
+            <div class="chart-wrap" style="height:200px"><canvas id="category-chart"></canvas></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BOTTOM ROW -->
+      <div class="grid grid-cols-1 lg-grid-cols-3">
+        <!-- Low Stock Alerts -->
+        <div class="card">
+          <div class="card-header">
+            <span style="color:var(--danger)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span>
+            <span class="card-title">Low Stock Alerts</span>
+            <a href="inventory.html" class="btn btn-ghost btn-sm">View All</a>
+          </div>
+          <div class="card-body" style="padding:0 20px" id="low-stock-alerts"></div>
+        </div>
+        <!-- Most Used -->
+        <div class="card">
+          <div class="card-header">
+            <span style="color:var(--accent-light)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span>
+            <span class="card-title">Most Used Products</span>
+            <a href="reports.html" class="btn btn-ghost btn-sm">Full Report</a>
+          </div>
+          <div class="card-body" style="padding:0 20px" id="most-used-list"></div>
+        </div>
+        <!-- Recent Activity -->
+        <div class="card">
+          <div class="card-header">
+            <span style="color:var(--success)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+            <span class="card-title">Recent Activity</span>
+            <a href="audit.html" class="btn btn-ghost btn-sm">Audit Log</a>
+          </div>
+          <div class="card-body" style="padding:0 20px" id="recent-activity"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- BOTTOM NAV -->
+  <nav class="bottom-nav" id="bottom-nav"></nav>
+</div>
+
+<script src="js/app.js"></script>
+<script>
+  LF.initDashboard();
+
+  // Responsive charts layout
+  function updateChartLayout() {
+    const row = document.getElementById('charts-row');
+    if (row) row.style.gridTemplateColumns = window.innerWidth >= 1024 ? '1fr 320px' : '1fr';
+  }
+  updateChartLayout();
+  window.addEventListener('resize', updateChartLayout);
+</script>
+</body>
+</html>

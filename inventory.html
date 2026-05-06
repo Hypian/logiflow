@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LogiFlow — Inventory</title>
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <div class="main-content">
+    <header class="top-header">
+      <button class="hamburger" id="hamburger">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <div class="page-title">Inventory</div>
+      <div class="header-actions">
+        <button class="header-btn" id="bell-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        </button>
+        <button class="btn btn-ghost btn-sm" onclick="LF.exportMovementsCSV()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          CSV
+        </button>
+      </div>
+    </header>
+
+    <main class="page-content">
+      <!-- Low stock banner -->
+      <div id="low-stock-banner"></div>
+
+      <!-- STOCK IN / OUT TABS -->
+      <div class="tabs mb-4">
+        <button class="tab-btn active" onclick="switchInvTab('in',this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+          Stock In
+        </button>
+        <button class="tab-btn" onclick="switchInvTab('out',this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+          Stock Out
+        </button>
+        <button class="tab-btn" onclick="switchInvTab('history',this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px"><polyline points="12 8 12 12 14 14"/><path d="M3.05 11a9 9 0 1 0 .5-4H1"/><polyline points="1 3 1 7 5 7"/></svg>
+          Movement History
+        </button>
+      </div>
+
+      <!-- STOCK IN FORM -->
+      <div class="tab-content active" id="tab-in">
+        <div class="card">
+          <div class="card-header">
+            <span style="color:var(--success)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+            </span>
+            <span class="card-title">Record Stock In</span>
+          </div>
+          <div class="card-body" style="display:flex;flex-direction:column;gap:16px">
+            <div class="form-group">
+              <label class="form-label">Product <span class="req">*</span></label>
+              <select id="in-product" class="form-control">
+                <option value="">Choose product…</option>
+              </select>
+              <div class="form-hint" id="in-current-stock"></div>
+            </div>
+            <div class="form-row two-col">
+              <div class="form-group">
+                <label class="form-label">Quantity <span class="req">*</span></label>
+                <input type="number" id="in-qty" class="form-control" placeholder="0" min="0.01" step="0.01">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Reference No. <span class="req">*</span></label>
+                <input type="text" id="in-ref" class="form-control" placeholder="GRN-2401-0001">
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Notes</label>
+              <textarea id="in-notes" class="form-control" rows="2" placeholder="Supplier delivery, batch info, etc."></textarea>
+            </div>
+            <button class="btn btn-success btn-lg w-full" onclick="LF.submitStockIn()" style="justify-content:center">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+              Record Stock In
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- STOCK OUT FORM -->
+      <div class="tab-content" id="tab-out">
+        <div class="card">
+          <div class="card-header">
+            <span style="color:var(--orange)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+            </span>
+            <span class="card-title">Record Stock Out</span>
+          </div>
+          <div class="card-body" style="display:flex;flex-direction:column;gap:16px">
+            <div class="form-group">
+              <label class="form-label">Product <span class="req">*</span></label>
+              <select id="out-product" class="form-control">
+                <option value="">Choose product…</option>
+              </select>
+              <div class="form-hint" id="out-current-stock"></div>
+            </div>
+            <div class="form-row two-col">
+              <div class="form-group">
+                <label class="form-label">Quantity <span class="req">*</span></label>
+                <input type="number" id="out-qty" class="form-control" placeholder="0" min="0.01" step="0.01">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Issue Reference <span class="req">*</span></label>
+                <input type="text" id="out-ref" class="form-control" placeholder="SO-2401-0001">
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Notes</label>
+              <textarea id="out-notes" class="form-control" rows="2" placeholder="Issued to department, job order, etc."></textarea>
+            </div>
+            <button class="btn btn-orange btn-lg w-full" onclick="LF.submitStockOut()" style="justify-content:center">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+              Record Stock Out
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- MOVEMENT HISTORY -->
+      <div class="tab-content" id="tab-history">
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Movement History</span>
+            <span style="font-size:12px;color:var(--text-muted)" id="movements-count"></span>
+          </div>
+          <div style="padding:12px 20px;border-bottom:1px solid var(--border);display:flex;gap:8px;overflow-x:auto">
+            <button class="filter-chip active inv-filter-btn" data-filter="ALL" onclick="LF.filterMovements('ALL')">All</button>
+            <button class="filter-chip inv-filter-btn" data-filter="IN" onclick="LF.filterMovements('IN')">Stock In</button>
+            <button class="filter-chip inv-filter-btn" data-filter="OUT" onclick="LF.filterMovements('OUT')">Stock Out</button>
+          </div>
+          <div class="table-wrapper">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Date & Time</th>
+                  <th>Product</th>
+                  <th>Type</th>
+                  <th>Qty</th>
+                  <th>Balance</th>
+                  <th>Reference</th>
+                  <th>Notes</th>
+                </tr>
+              </thead>
+              <tbody id="movements-tbody"></tbody>
+            </table>
+          </div>
+          <div id="movements-pagination"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <nav class="bottom-nav" id="bottom-nav"></nav>
+</div>
+
+<script src="js/app.js"></script>
+<script>
+  LF.initInventory();
+
+  function switchInvTab(name, btn) {
+    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + name).classList.add('active');
+    btn.classList.add('active');
+    if (name === 'history') LF.renderMovements && LF.renderMovements();
+  }
+</script>
+</body>
+</html>
